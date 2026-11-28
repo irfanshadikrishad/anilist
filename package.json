@@ -65,7 +65,7 @@
     "@irfanshadikrishad/logger": "^0.2.1",
     "chalk": "^6.0.1",
     "cli-table3": "^0.6.5",
-    "cli-truncate": "^4.0.0",
+    "cli-truncate": "^6.2.0",
     "commander": "^14.0.3",
     "fast-xml-parser": "^5.12.1",
     "inquirer": "^12.11.1",
