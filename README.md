@@ -64,6 +64,7 @@ anilist login -i <client-id> -s <client-secret>
 | `export` <br> _(alias: `exp`)_          | `-a, --anime` <br> `-m, --manga`                                        | Export anime or manga list in JSON, CSV or XML (MyAnimeList/AniDB)                                      |
 | `import` <br> _(alias: `imp`)_          | `-a, --anime` <br> `-m, --manga`                                        | Import anime or manga list from exported JSON, MyAnimeList (XML) or AniDB (json-large)                  |
 | `social` <br> _(alias: `sol`)_          | `-f, --follow` <br> `-u, --unfollow` <br> `-i, --inactive <months>`     | Follow users who follows you, unfollow who doesn't follow you back, or unfollow stale/inactive accounts |
+| `autolike` <br> _(alias: `al`)_         | _None_                                                                  | Auto-Like features                                                                                      |
 
 #### Command Breakdown:
 
@@ -260,6 +261,16 @@ anilist sol -i 6
   - `-i, --inactive <months>`: To unfollow users you follow who haven't posted any activity in the given number of months, to help clear out stale/inactive accounts.
 - Description: It follows users who follows you, unfollows users who doesn't follow you back, or unfollows stale accounts with no recent activity, all at ease.
 
+#### `autolike` _(alias: `al`)_:
+
+```bash
+anilist al
+```
+
+- Options:
+  - Selectable options (Following • v1 | Following • v2 | Global | Specific User)
+- Description: Gives likes automatically based on mode.
+
 #### Security
 
 Since you are creating your own API client for login no else else can get your credentials and the generated access token will be stored in your own system. So, As long as you don't share your device (in case you do, just logout) you are safe.
@@ -267,14 +278,5 @@ Since you are creating your own API client for login no else else can get your c
 #### Contribution
 
 Want to contribute to the project? Check out complete guideline [here](CONTRIBUTING.md).
-
-#### Publish
-
-• Bump the version (since you have real changes since 2.0.0-forbidden was published, you can't republish that exact version):
-`npm version prerelease --preid=forbidden --no-git-tag-version`
-This takes 2.0.0-forbidden → 2.0.0-forbidden.0, matching the pattern of past releases (1.1.0-forbidden.0, .7, etc.).
-• Build: `npm run build`
-• Publish under the forbidden tag, not latest:
-`npm publish --tag forbidden`
 
 #### _Thanks for visiting 💙_
