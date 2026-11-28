@@ -273,7 +273,7 @@ anilist al
 
 #### Security
 
-Since you are creating your own API client for login no else else can get your credentials and the generated access token will be stored in your own system. So, As long as you don't share your device (in case you do, just logout) you are safe.
+Since you are creating your own API client for login no one else can get your credentials and the generated access token will be stored in your own system. So, As long as you don't share your device (in case you do, just logout) you are safe.
 
 #### Contribution
 
