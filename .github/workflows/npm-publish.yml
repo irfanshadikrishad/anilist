@@ -13,7 +13,8 @@ jobs:
       id-token: write
     env:
       HUSKY: '0'
-      DIST_TAG: forbidden
+      DIST_TAG: forbidden # prerelease identifier (3.0.1-forbidden.N)
+      PUBLISH_TAG: latest # npm dist-tag the release is published under (default install)
       RELEASE_BRANCH: forbidden
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +32,13 @@ jobs:
           EXPECTED="https://github.com/${GITHUB_REPOSITORY}"
           if [ "${NORMALIZED,,}" != "${EXPECTED,,}" ]; then
             echo "::error::package.json repository.url is '${REPO_URL}', expected '${EXPECTED}'"
+            exit 1
+          fi
+      - name: Validate publish tag
+        run: |
+          # Tag must be a plain name; npm rejects tags that look like semver ranges
+          if [[ ! "${PUBLISH_TAG}" =~ ^[a-z][a-z0-9-]*$ ]]; then
+            echo "::error::Invalid PUBLISH_TAG '${PUBLISH_TAG}'"
             exit 1
           fi
       - name: Configure Git
@@ -67,7 +75,7 @@ jobs:
       - name: Build Project
         run: npm run build
       - name: Publish Package
-        run: npm publish --provenance --access public --tag "${DIST_TAG}"
+        run: npm publish --provenance --access public --tag "${PUBLISH_TAG}"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Commit the Version
@@ -76,5 +84,5 @@ jobs:
           VERSION: ${{ env.VERSION }}
         run: |-
           git add package.json package-lock.json
-          git commit -m "npmjs: released v${VERSION} (${DIST_TAG})"
+          git commit -m "npmjs: released v${VERSION} (${PUBLISH_TAG})"
           git push origin "${RELEASE_BRANCH}"
