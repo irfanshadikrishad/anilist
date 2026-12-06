@@ -1,6 +1,6 @@
 #### @irfanshadikrishad/anilist
 
-Minimalist unofficial AniList CLI for Anime and Manga Enthusiasts.
+Minimalist unofficial AniList CLI for Anime and Manga Enthusiasts. With features like sync or shift lists from other tracking platforms like MyAnimeList/AniDB, Unfollow users who doesn't follow you back, etc.
 
 ![NPM Version](https://img.shields.io/npm/v/%40irfanshadikrishad%2Fanilist%2Fforbidden?style=for-the-badge&labelColor=141b23&color=%2385c1dc)
 ![NPM Downloads](https://img.shields.io/npm/dw/%40irfanshadikrishad%2Fanilist?style=for-the-badge&labelColor=141b23&color=%2385c1dc)
@@ -20,7 +20,7 @@ If you see the version then its installed. Otherwise install nodejs and npm shou
 Then install the package by running
 
 ```bash
-npm install -g @irfanshadikrishad/anilist@forbidden
+npm install -g @irfanshadikrishad/anilist
 ```
 
 This will install the package globally. And you have to use commands like
@@ -267,8 +267,14 @@ anilist sol -i 6
 anilist al
 ```
 
+```bash
+anilist al -o 1 -c 15
+```
+
 - Options:
-  - Selectable options (Following • v1 | Following • v2 | Global | Specific User)
+  - Selectable options (Following • v1 | Following • v2 | Global | Specific User), or
+  - `-c, --count <number>`: How many likes to give
+  - `-o, --option <number>`: Option as number (asc)
 - Description: Gives likes automatically based on mode.
 
 #### Security
