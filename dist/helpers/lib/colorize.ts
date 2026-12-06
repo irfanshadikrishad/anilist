@@ -16,6 +16,9 @@ class colorize {
   static BgRed(txt: string): string {
     return String(chalk.bgRed(txt))
   }
+  static Metal(txt: string): string {
+    return String(chalk.hex('#343A40')(txt))
+  }
 }
 
 export { colorize }

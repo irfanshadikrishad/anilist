@@ -10,6 +10,7 @@ import process from 'process'
 import Spinner from 'tiny-spinner'
 import { Auth } from './auth.js'
 import { fetcher } from './fetcher.js'
+import { colorize } from './lib/colorize.js'
 import {
   rate_limit_time_ms,
   symbol_done,
@@ -434,12 +435,12 @@ const anidbToanilistMapper = async (
 function activityBy(activity: TheActivity, count?: number): string {
   const countStr = `[${count ? count : '?'}]`.padEnd(6)
   if (activity?.messenger?.name) {
-    return `${countStr}${activity.messenger.name} >> messaged ${activity.recipient.name}`
+    return `${countStr}${activity.messenger.name} ${colorize.Metal('>>')} messaged ${activity.recipient.name}`
   } else if (activity?.media?.title?.userPreferred) {
     if (activity.progress) {
-      return `${countStr}${activity.user.name} >> ${activity.status} ${activity.progress} of ${activity.media.title.userPreferred}`
+      return `${countStr}${activity.user.name} ${colorize.Metal('>>')} ${activity.status} ${activity.progress} of ${activity.media.title.userPreferred}`
     } else {
-      return `${countStr}${activity.user.name} >> ${activity.status} ${activity.media.title.userPreferred}`
+      return `${countStr}${activity.user.name} ${colorize.Metal('>>')} ${activity.status} ${activity.media.title.userPreferred}`
     }
   } else if (activity?.user?.name) {
     return `${countStr}${activity.user.name}`

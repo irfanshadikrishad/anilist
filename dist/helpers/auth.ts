@@ -625,15 +625,22 @@ class Auth {
       console.error(`\nError from likeFollowing. ${(error as Error).message}`)
     }
   }
-  private static async LikeGlobal() {
+
+  private static async LikeGlobal(count: number) {
+    const MAX_GLOBAL_LIKES = 999
+
+    const normalized = Number.isFinite(count) ? Math.floor(count) : 0
+    const limit = normalized > 0 ? normalized : MAX_GLOBAL_LIKES
+
     try {
       let page = 1
       let hasMoreActivities = true
       let likedCount = 0
+      let successCount = 0
 
       spinner.start(`Getting global activities...`)
 
-      while (hasMoreActivities) {
+      while (hasMoreActivities && successCount < limit) {
         const activities: {
           data?: {
             Page: {
@@ -651,9 +658,13 @@ class Auth {
           spinner.success(`Got ${activiti.length} activities...`)
 
           for (let activ of activiti) {
+            // Stop as soon as the limit is reached
+            if (successCount >= limit) break
+
             const result = await Auth.attemptLikeActivity(activ)
             if (result === 'liked' || result === 'failed') {
               likedCount++
+              if (result === 'liked') successCount++
               responsiveOutput(
                 `${result === 'liked' ? symbol_done : symbol_fail} ${activityBy(activ, likedCount)}`
               )
@@ -662,18 +673,23 @@ class Auth {
                 `${symbol_neutral} ${activityBy(activ, likedCount)}`
               )
             }
-            // avoiding rate-limit
+
+            if (successCount >= limit) break
+
             await sleep(rate_limit_time_ms)
           }
 
           page++
         } else {
-          // No more activities to like
           spinner.error(
             `Probably the end of activities. ${activities?.data?.Page?.activities}`
           )
           hasMoreActivities = false
         }
+      }
+
+      if (successCount >= limit) {
+        spinner.success(`Reached the limit of ${limit} likes.`)
       }
     } catch (error) {
       console.error(`\nError from likeFollowing. ${(error as Error).message}`)
@@ -885,49 +901,59 @@ class Auth {
     }
   }
 
-  static async AutoLike() {
+  static async AutoLike(option: number, passed_count: number) {
     try {
       if (!(await Auth.isLoggedIn())) {
         console.error(`\nPlease login to use this feature.`)
         return
       }
-      const { activityType }: { activityType: number } = await inquirer.prompt([
-        {
-          type: 'list',
-          name: 'activityType',
-          message: 'Select activity type:',
-          choices: [
-            { name: 'Following • v1', value: 1 },
-            { name: 'Following • v2', value: 2 },
-            { name: 'Global', value: 3 },
-            { name: 'Specific User', value: 4 },
-          ],
-          pageSize: 10,
-        },
-      ])
-      switch (activityType) {
+      let final_option = option
+      if (!(final_option > 0 && final_option <= 4)) {
+        const { activityType }: { activityType: number } =
+          await inquirer.prompt([
+            {
+              type: 'list',
+              name: 'activityType',
+              message: 'Select activity type:',
+              choices: [
+                { name: 'Following • v1', value: 1 },
+                { name: 'Following • v2', value: 2 },
+                { name: 'Global', value: 3 },
+                { name: 'Specific User', value: 4 },
+              ],
+              pageSize: 10,
+            },
+          ])
+        final_option = activityType
+      }
+
+      switch (final_option) {
         case 1:
           await this.LikeFollowing()
           break
         case 2: {
-          const { count } = await inquirer.prompt([
-            {
-              type: 'number',
-              name: 'count',
-              message: 'Likes to give:',
-            },
-          ])
-          await this.LikeFollowingActivityV2(count)
+          let final_count = passed_count
+          if (final_count === 0) {
+            const { count } = await inquirer.prompt([
+              {
+                type: 'number',
+                name: 'count',
+                message: 'Likes to give:',
+              },
+            ])
+            final_count = count
+          }
+          await this.LikeFollowingActivityV2(final_count)
           break
         }
         case 3:
-          await this.LikeGlobal()
+          await this.LikeGlobal(passed_count)
           break
         case 4:
           await this.LikeSpecificUser()
           break
         default:
-          console.error(`\nInvalid choice. (${activityType})`)
+          console.error(`\nInvalid choice. (${final_option})`)
       }
     } catch (error) {
       console.error(`\nError from autolike. ${(error as Error).message}`)
