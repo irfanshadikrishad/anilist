@@ -1,6 +1,6 @@
 import fetch from 'node-fetch'
 import { Auth } from './auth.js'
-import { aniListEndpoint, handleRateLimitRetry } from './workers.js'
+import { aniListEndpoint, handle_rate_limit_retry } from './workers.js'
 
 /**
  * Sends a GraphQL request to the AniList API.
@@ -39,7 +39,7 @@ async function fetcher<T = Record<string, unknown>>(
     }
 
     if (request.status === 429) {
-      await handleRateLimitRetry(60)
+      await handle_rate_limit_retry(60)
       return fetcher<T>(query, variables)
     }
 

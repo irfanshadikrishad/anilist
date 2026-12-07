@@ -5,6 +5,7 @@ import { jsonrepair } from 'jsonrepair'
 import { join } from 'path'
 import { Auth } from './auth.js'
 import { fetcher } from './fetcher.js'
+import { symbol_done, symbol_fail } from './lib/constants.js'
 import {
   addAnimeToListMutation,
   addMangaToListMutation,
@@ -61,7 +62,7 @@ import {
   saveJSONasJSON,
   saveJSONasXML,
   selectFile,
-  simpleDateFormat,
+  simple_date_format,
   timestampToTimeAgo,
 } from './workers.js'
 
@@ -168,7 +169,7 @@ class AniList {
                 if (save) {
                   const id = save?.data?.SaveMediaListEntry?.id
                   count++
-                  console.log(`[${count}]\t${id}\t${item?.id} ✅`)
+                  console.log(`[${count}]\t${id}\t${item?.id} ${symbol_done}`)
                 } else {
                   console.error(`\nError saving ${item?.id}`)
                 }
@@ -610,8 +611,8 @@ class AniList {
         console.log(`Chapters: ${manga.chapters}\t Volumes: ${manga.volumes}`)
         console.log(`Status:\t${manga.status}`)
         console.log(`Genres:\t${manga.genres.join(', ')}`)
-        console.log(`Start:\t${simpleDateFormat(manga.startDate)}`)
-        console.log(`End:\t${simpleDateFormat(manga.endDate)}`)
+        console.log(`Start:\t${simple_date_format(manga.startDate)}`)
+        console.log(`End:\t${simple_date_format(manga.endDate)}`)
       }
     } catch (error) {
       console.error(`${(error as Error).message}`)
@@ -746,7 +747,7 @@ class MyAnimeList {
 
             if (entryId) {
               count++
-              console.log(`[${count}] ${entryId} ✅`)
+              console.log(`[${count}] ${entryId} ${symbol_done}`)
             } else {
               console.error(`Failed to save entry for ${malId}`)
             }
@@ -879,12 +880,14 @@ class AniDB {
       const js0n_repaired = jsonrepair(fileContent)
 
       if (!(await Validate.Import_AniDBJSONLarge(js0n_repaired))) {
-        console.error(`\nInvalid JSON Large file.`)
+        console.error(`\n${symbol_fail} Invalid JSON Large file.`)
         return
       }
 
       if (!js0n_repaired) {
-        console.log(`\nNo content found in the file or unable to read.`)
+        console.log(
+          `\n${symbol_fail} No content found in the file or unable to read.`
+        )
         return
       }
 
@@ -892,14 +895,14 @@ class AniDB {
       const animeList = obj3ct?.anime
 
       if (!(animeList?.length > 0)) {
-        console.log(`\nNo anime list found in the file.`)
+        console.log(`\n${symbol_fail} No anime list found in the file.`)
         return
       }
 
       await processAnimeList(animeList)
     } catch (error) {
       console.error(
-        `\nError in AniDB import process: ${(error as Error).message}`
+        `\n${symbol_fail} Error in AniDB import process: ${(error as Error).message}`
       )
     }
   }
