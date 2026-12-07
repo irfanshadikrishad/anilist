@@ -21,7 +21,7 @@ import {
   saveAnimeWithProgressMutation,
 } from './mutations.js'
 import { animeSearchQuery } from './queries.js'
-import { responsiveOutput } from './truncate.js'
+import { responsive_output } from './truncate.js'
 import {
   Activity,
   AniDBAnimeEntry,
@@ -462,7 +462,7 @@ async function saveToPath(data_type: string, file_format: string) {
   )
 }
 
-function simpleDateFormat(date: DateMonthYear) {
+function simple_date_format(date: DateMonthYear) {
   if (!date.day && !date.month && !date.year) {
     return `null`
   }
@@ -473,7 +473,7 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-async function handleRateLimitRetry(retryCount: number): Promise<void> {
+async function handle_rate_limit_retry(retryCount: number): Promise<void> {
   let seconds = 2 ** retryCount * 1000
   const maxWait = 60 * 1000
   seconds = Math.min(seconds, maxWait)
@@ -501,7 +501,7 @@ function logUserDetails(
   followersCount: number,
   followingCount: number
 ) {
-  console.log('\n📌 User Information:')
+  console.log('\nUser Information:')
   console.table({
     'ID': user.id,
     'Name': user.name,
@@ -519,14 +519,14 @@ function logUserDetails(
     'Following': followingCount,
   })
 
-  console.log('\n📊 Anime Statistics:')
+  console.log('\nAnime Statistics:')
   console.table({
     'Count': user.statistics?.anime?.count || 0,
     'Episodes Watched': user.statistics?.anime?.episodesWatched || 0,
     'Minutes Watched': user.statistics?.anime?.minutesWatched || 0,
   })
 
-  console.log('\n📖 Manga Statistics:')
+  console.log('\nManga Statistics:')
   console.table({
     'Count': user.statistics?.manga?.count || 0,
     'Chapters Read': user.statistics?.manga?.chaptersRead || 0,
@@ -661,13 +661,13 @@ async function processAnimeEntry(
     const entryId = saveResponse?.data?.SaveMediaListEntry?.id
     if (!entryId) return 'skipped'
 
-    responsiveOutput(
-      `[${nextCount}]\t${entryId} ✅\t${anidbId}\t${anilistId}\t(${ownEpisodes}/${totalEpisodes})\t${status}–>${getStatus(status, ownEpisodes)}`
+    responsive_output(
+      `[${nextCount}]\t${entryId} ${symbol_done}\t${anidbId}\t${anilistId}\t(${ownEpisodes}/${totalEpisodes})\t${status}–>${getStatus(status, ownEpisodes)}`
     )
     return 'saved'
   } catch (error) {
     console.error(
-      `Error processing AniDB ID ${anidbId}: ${(error as Error).message}`
+      `${symbol_fail} Error processing AniDB ID ${anidbId}: ${(error as Error).message}`
     )
     return 'skipped'
   }
@@ -690,13 +690,13 @@ export async function processAnimeList(
     if (result === 'saved') count++
   }
 
-  responsiveOutput(
+  responsive_output(
     `\nAccuracy: ${(((animeList.length - missed.length) / animeList.length) * 100).toFixed(2)}%\tTotal Processed: ${iteration}\tMissed: ${missed.length}`
   )
 
   if (missed.length > 0) {
-    responsiveOutput(
-      `Exporting missed entries to JSON file, Please add them manually.`
+    responsive_output(
+      `${symbol_fail} Exporting missed entries to JSON file, Please add them manually.`
     )
     await saveJSONasJSON(missed, 'anidb-missed')
   }
@@ -716,7 +716,7 @@ export {
   getFormattedDate,
   getNextSeasonAndYear,
   getTitle,
-  handleRateLimitRetry,
+  handle_rate_limit_retry,
   logUserDetails,
   redirectUri,
   removeHtmlAndMarkdown,
@@ -725,7 +725,7 @@ export {
   saveJSONasXML,
   saveToPath,
   selectFile,
-  simpleDateFormat,
+  simple_date_format,
   sleep,
   timestampToTimeAgo,
 }

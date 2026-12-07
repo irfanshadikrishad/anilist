@@ -42,7 +42,7 @@ import {
   userFollowingQuery,
   userQuery,
 } from './queries.js'
-import { responsiveOutput } from './truncate.js'
+import { responsive_output } from './truncate.js'
 import {
   DeleteMediaListResponse,
   LikeActivityResponse,
@@ -222,7 +222,7 @@ class Auth {
       console.log('\nRecent Activities:')
 
       activities.forEach(({ status, progress, media, createdAt }) => {
-        responsiveOutput(
+        responsive_output(
           `${timestampToTimeAgo(createdAt)}\t${status} ${progress ? `${progress} of ` : ''}${getTitle(media?.title)}`
         )
       })
@@ -592,11 +592,11 @@ class Auth {
               likedCount++
             }
             if (result === 'liked' || result === 'failed') {
-              responsiveOutput(
+              responsive_output(
                 `${result === 'liked' ? symbol_done : symbol_fail} ${activityBy(activ, likedCount)}`
               )
             } else if (result === 'skipped') {
-              responsiveOutput(
+              responsive_output(
                 `${symbol_neutral} ${activityBy(activ, likedCount)}`
               )
             }
@@ -665,11 +665,11 @@ class Auth {
             if (result === 'liked' || result === 'failed') {
               likedCount++
               if (result === 'liked') successCount++
-              responsiveOutput(
+              responsive_output(
                 `${result === 'liked' ? symbol_done : symbol_fail} ${activityBy(activ, likedCount)}`
               )
             } else if (result === 'skipped') {
-              responsiveOutput(
+              responsive_output(
                 `${symbol_neutral} ${activityBy(activ, likedCount)}`
               )
             }
@@ -692,7 +692,7 @@ class Auth {
         spinner.success(`Reached the limit of ${limit} likes.`)
       }
     } catch (error) {
-      console.error(`\nError from likeFollowing. ${(error as Error).message}`)
+      console.error(`\nError from like_global. ${(error as Error).message}`)
     }
   }
 
@@ -749,7 +749,7 @@ class Auth {
             const result = await Auth.attemptLikeActivity(activ)
             if (result === 'liked' || result === 'failed') {
               likedCount++
-              responsiveOutput(
+              responsive_output(
                 `${result === 'liked' ? symbol_done : symbol_fail} ${activityBy(activ, likedCount)}`
               )
 
@@ -760,7 +760,7 @@ class Auth {
                 return
               }
             } else if (result === 'skipped') {
-              responsiveOutput(
+              responsive_output(
                 `${symbol_neutral} ${activityBy(activ, likedCount)}`
               )
             }
@@ -877,14 +877,14 @@ class Auth {
           const activ = activiti[i]
           const result = await Auth.attemptLikeActivity(activ)
           if (result === 'liked' || result === 'failed') {
-            responsiveOutput(
+            responsive_output(
               `${result === 'liked' ? symbol_done : symbol_fail} ${activityBy(activ, i + 1)}`
             )
             if (result === 'liked') {
               liked++
             }
           } else if (result === 'skipped') {
-            responsiveOutput(`${symbol_neutral} ${activityBy(activ, i + 1)}`)
+            responsive_output(`${symbol_neutral} ${activityBy(activ, i + 1)}`)
           }
 
           // Avoid rate-limiting
@@ -1150,7 +1150,7 @@ class Social {
             ? colorize.Yellow(activityLabel)
             : activityLabel
 
-        responsiveOutput(
+        responsive_output(
           `${`[${checked}/${allFollowingUsers.length}]`.padEnd(
             maxIndexLength
           )}\t${user.name.padEnd(maxNameLength)}\t${coloredActivityLabel}`
