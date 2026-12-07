@@ -28,7 +28,7 @@ import {
   userFollowingQuery,
   userQuery,
 } from './queries.js'
-import { responsiveOutput } from './truncate.js'
+import { responsive_output } from './truncate.js'
 import {
   AniListMediaStatus,
   AnimeDetails,
@@ -546,7 +546,7 @@ class AniList {
       if (activities.length > 0) {
         console.log(`\nRecent Activities:`)
         activities.forEach(({ status, progress, media, createdAt }) => {
-          responsiveOutput(
+          responsive_output(
             `${timestampToTimeAgo(createdAt)}\t${status} ${progress ? `${progress} of ` : ''}${getTitle(media?.title)}`
           )
         })

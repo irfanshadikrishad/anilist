@@ -21,7 +21,7 @@ import {
   saveAnimeWithProgressMutation,
 } from './mutations.js'
 import { animeSearchQuery } from './queries.js'
-import { responsiveOutput } from './truncate.js'
+import { responsive_output } from './truncate.js'
 import {
   Activity,
   AniDBAnimeEntry,
@@ -661,7 +661,7 @@ async function processAnimeEntry(
     const entryId = saveResponse?.data?.SaveMediaListEntry?.id
     if (!entryId) return 'skipped'
 
-    responsiveOutput(
+    responsive_output(
       `[${nextCount}]\t${entryId} ✅\t${anidbId}\t${anilistId}\t(${ownEpisodes}/${totalEpisodes})\t${status}–>${getStatus(status, ownEpisodes)}`
     )
     return 'saved'
@@ -690,12 +690,12 @@ export async function processAnimeList(
     if (result === 'saved') count++
   }
 
-  responsiveOutput(
+  responsive_output(
     `\nAccuracy: ${(((animeList.length - missed.length) / animeList.length) * 100).toFixed(2)}%\tTotal Processed: ${iteration}\tMissed: ${missed.length}`
   )
 
   if (missed.length > 0) {
-    responsiveOutput(
+    responsive_output(
       `Exporting missed entries to JSON file, Please add them manually.`
     )
     await saveJSONasJSON(missed, 'anidb-missed')
