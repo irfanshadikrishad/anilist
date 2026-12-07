@@ -692,7 +692,7 @@ class Auth {
         spinner.success(`Reached the limit of ${limit} likes.`)
       }
     } catch (error) {
-      console.error(`\nError from likeFollowing. ${(error as Error).message}`)
+      console.error(`\nError from like_global. ${(error as Error).message}`)
     }
   }
 
