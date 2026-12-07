@@ -2,7 +2,7 @@
 
 Minimalist unofficial AniList CLI for Anime and Manga Enthusiasts. With features like sync or shift lists from other tracking platforms like MyAnimeList/AniDB, Unfollow users who doesn't follow you back, etc.
 
-![NPM Version](https://img.shields.io/npm/v/%40irfanshadikrishad%2Fanilist%2Fforbidden?style=for-the-badge&labelColor=141b23&color=%2385c1dc)
+![NPM Version](https://img.shields.io/npm/v/%40irfanshadikrishad%2Fanilist?style=for-the-badge&labelColor=141b23&color=%2385c1dc)
 ![NPM Downloads](https://img.shields.io/npm/dw/%40irfanshadikrishad%2Fanilist?style=for-the-badge&labelColor=141b23&color=%2385c1dc)
 ![NPM License](https://img.shields.io/npm/l/%40irfanshadikrishad%2Fanilist?style=for-the-badge&labelColor=141b23&color=%2385c1dc)
 
@@ -64,7 +64,7 @@ anilist login -i <client-id> -s <client-secret>
 | `export` <br> _(alias: `exp`)_          | `-a, --anime` <br> `-m, --manga`                                        | Export anime or manga list in JSON, CSV or XML (MyAnimeList/AniDB)                                      |
 | `import` <br> _(alias: `imp`)_          | `-a, --anime` <br> `-m, --manga`                                        | Import anime or manga list from exported JSON, MyAnimeList (XML) or AniDB (json-large)                  |
 | `social` <br> _(alias: `sol`)_          | `-f, --follow` <br> `-u, --unfollow` <br> `-i, --inactive <months>`     | Follow users who follows you, unfollow who doesn't follow you back, or unfollow stale/inactive accounts |
-| `autolike` <br> _(alias: `al`)_         | _None_                                                                  | Auto-Like features                                                                                      |
+| `autolike` <br> _(alias: `al`)_         | `-o` `-c`                                                               | Auto-Like features                                                                                      |
 
 #### Command Breakdown:
 
