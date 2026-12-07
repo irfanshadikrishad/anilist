@@ -1,37 +1,28 @@
 name: Prettify
 on:
   pull_request:
-    branches: [master, forbidden]
+    branches: [main]
+concurrency:
+  group: prettify-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 permissions:
-  actions: write
-  contents: write
-  pull-requests: write
+  contents: read
 jobs:
   prettier:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     if: github.actor != 'dependabot[bot]'
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref }}
+          persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
       - name: Install dependencies
-        run: npm install
-      - name: Run Prettier
+        run: npm ci
+      - name: Check formatting
         run: npm run format:check
-      - name: Fail if formatting changes are needed
-        run: |-
-          CHANGED_FILES=$(git status --porcelain)
-          if [[ -n "$CHANGED_FILES" ]]; then
-            echo "::error::Prettier found unformatted files. Run 'npm run format' locally and commit the result."
-            echo "The following files need formatting:"
-            echo "$CHANGED_FILES"
-            git --no-pager diff
-            exit 1
-          else
-            echo "All files are properly formatted."
-          fi
