@@ -64,7 +64,6 @@ anilist login -i <client-id> -s <client-secret>
 | `export` <br> _(alias: `exp`)_          | `-a, --anime` <br> `-m, --manga`                                        | Export anime or manga list in JSON, CSV or XML (MyAnimeList/AniDB)                                      |
 | `import` <br> _(alias: `imp`)_          | `-a, --anime` <br> `-m, --manga`                                        | Import anime or manga list from exported JSON, MyAnimeList (XML) or AniDB (json-large)                  |
 | `social` <br> _(alias: `sol`)_          | `-f, --follow` <br> `-u, --unfollow` <br> `-i, --inactive <months>`     | Follow users who follows you, unfollow who doesn't follow you back, or unfollow stale/inactive accounts |
-| `autolike` <br> _(alias: `al`)_         | `-o` `-c`                                                               | Auto-Like features                                                                                      |
 
 #### Command Breakdown:
 
@@ -260,22 +259,6 @@ anilist sol -i 6
   - `-u, --unfollow`: To unfollow users who doesn't follow you back.
   - `-i, --inactive <months>`: To unfollow users you follow who haven't posted any activity in the given number of months, to help clear out stale/inactive accounts.
 - Description: It follows users who follows you, unfollows users who doesn't follow you back, or unfollows stale accounts with no recent activity, all at ease.
-
-#### `autolike` _(alias: `al`)_:
-
-```bash
-anilist al
-```
-
-```bash
-anilist al -o 1 -c 15
-```
-
-- Options:
-  - Selectable options (Following • v1 | Following • v2 | Global | Specific User), or
-  - `-c, --count <number>`: How many likes to give
-  - `-o, --option <number>`: Option as number (asc)
-- Description: Gives likes automatically based on mode.
 
 #### Security
 
