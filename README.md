@@ -64,6 +64,7 @@ anilist login -i <client-id> -s <client-secret>
 | `export` <br> _(alias: `exp`)_          | `-a, --anime` <br> `-m, --manga`                                        | Export anime or manga list in JSON, CSV or XML (MyAnimeList/AniDB)                                      |
 | `import` <br> _(alias: `imp`)_          | `-a, --anime` <br> `-m, --manga`                                        | Import anime or manga list from exported JSON, MyAnimeList (XML) or AniDB (json-large)                  |
 | `social` <br> _(alias: `sol`)_          | `-f, --follow` <br> `-u, --unfollow` <br> `-i, --inactive <months>`     | Follow users who follows you, unfollow who doesn't follow you back, or unfollow stale/inactive accounts |
+| `move`                                  | `-a, --anime` <br> `-m, --manga`                                        | Move whole list to a different list.                                                                    |
 
 #### Command Breakdown:
 
@@ -160,6 +161,18 @@ anilist ls -a
   - `-a, --anime`: Fetch the authenticated user's anime list.
   - `-m, --manga`: Fetch the authenticated user's manga list.
 - Description: Get the anime or manga lists of the logged-in user.
+
+#### `move` _(alias: `mv`)_:
+
+```bash
+anilist move --anime
+anilist mv -m
+```
+
+- Options:
+  - `-a, --anime`: Move the anime list.
+  - `-m, --manga`: Move the manga list.
+- Description: Move entries between anime or manga lists.
 
 #### `delete` _(alias: `del`)_:
 

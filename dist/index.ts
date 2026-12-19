@@ -3,6 +3,7 @@ import { Command } from 'commander'
 import process from 'process'
 import { Auth, Social } from './helpers/auth.js'
 import { AniList } from './helpers/lists.js'
+import { Move } from './helpers/move.js'
 import { dispatchOneOf, getCurrentPackageVersion } from './helpers/workers.js'
 
 const cli = new Command()
@@ -214,6 +215,21 @@ cli
           name: 'inactive <months>',
           handler: () => Social.unfollowInactive(Number(inactive)),
         },
+      ],
+      { requireLogin: true }
+    )
+  )
+cli
+  .command('move')
+  .alias('mv')
+  .description('Move anime or manga lists.')
+  .option('-a, --anime', 'For anime list of authenticated user', false)
+  .option('-m, --manga', 'For manga list of authenticated user', false)
+  .action(async ({ anime, manga }) =>
+    dispatchOneOf(
+      [
+        { flag: anime, name: 'anime', handler: Move.Anime },
+        { flag: manga, name: 'manga', handler: Move.Manga },
       ],
       { requireLogin: true }
     )
