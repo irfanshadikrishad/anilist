@@ -1,3 +1,5 @@
+import { Auth } from './auth.js'
+
 type Error = {
   message: string
 }[]
@@ -534,8 +536,8 @@ export {
   List,
   MALAnimeStatus,
   MALAnimeXML,
-  MALMangaStatus,
   MalIdToAnilistIdResponse,
+  MALMangaStatus,
   MangaDetails,
   MediaEntry,
   MediaList,
@@ -544,6 +546,7 @@ export {
   MediaTitle,
   MediaWithProgress,
   Myself,
+  saveAnimeWithProgressResponse,
   SaveMediaListEntryResponse,
   SaveTextActivityResponse,
   SpecificUserActivitiesResponse,
@@ -554,5 +557,4 @@ export {
   UserFollower,
   UserFollowing,
   UserResponse,
-  saveAnimeWithProgressResponse,
 }
