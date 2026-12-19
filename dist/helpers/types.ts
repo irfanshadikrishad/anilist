@@ -58,7 +58,7 @@ interface MalIdToAnilistIdResponse {
   errors?: Error
 }
 
-interface saveAnimeWithProgressResponse {
+interface SaveAnimeWithProgressResponse {
   data?: {
     SaveMediaListEntry: {
       id: number
@@ -546,7 +546,7 @@ export {
   MediaTitle,
   MediaWithProgress,
   Myself,
-  saveAnimeWithProgressResponse,
+  SaveAnimeWithProgressResponse,
   SaveMediaListEntryResponse,
   SaveTextActivityResponse,
   SpecificUserActivitiesResponse,
