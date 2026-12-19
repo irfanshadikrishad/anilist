@@ -1,105 +1,27 @@
 import inquirer from 'inquirer'
+import process from 'node:process'
 import { Auth } from './auth.js'
 import { fetcher } from './fetcher.js'
-
-/* -------------------------------------------------------------------------- */
-/*                                   Types                                    */
-/* -------------------------------------------------------------------------- */
-
-type MediaKind = 'ANIME' | 'MANGA'
-type ListStatus =
-  'CURRENT' | 'PLANNING' | 'COMPLETED' | 'DROPPED' | 'PAUSED' | 'REPEATING'
-type UserId = NonNullable<Awaited<ReturnType<typeof Auth.MyUserId>>>
-
-interface MoveOptions {
-  dryRun?: boolean
-}
-
-interface GqlError {
-  message: string
-}
-
-interface RawEntry {
-  id?: number
-  status?: ListStatus | null
-  hiddenFromStatusLists?: boolean | null
-  customLists?: unknown
-  media?: {
-    id?: number
-    title?: {
-      userPreferred?: string | null
-      english?: string | null
-      romaji?: string | null
-    } | null
-  } | null
-}
-
-interface RawGroup {
-  name: string
-  isCustomList?: boolean | null
-  status?: ListStatus | null
-  entries?: (RawEntry | null)[] | null
-}
-
-interface CollectionResponse {
-  data?: {
-    MediaListCollection?: {
-      hasNextChunk?: boolean | null
-      lists?: (RawGroup | null)[] | null
-    } | null
-  }
-  errors?: GqlError[]
-}
-
-interface ViewerOptionsResponse {
-  data?: {
-    Viewer?: {
-      mediaListOptions?: {
-        animeList?: { customLists?: (string | null)[] | null } | null
-        mangaList?: { customLists?: (string | null)[] | null } | null
-      } | null
-    } | null
-  }
-  errors?: GqlError[]
-}
-
-interface SaveResponse {
-  data?: { SaveMediaListEntry?: { id?: number } | null }
-  errors?: GqlError[]
-}
-
-type ListRef =
-  | { kind: 'status'; status: ListStatus; label: string }
-  | { kind: 'custom'; name: string; label: string }
-
-interface Entry {
-  id: number
-  title: string
-  status: ListStatus | undefined
-  hidden: boolean
-  customLists: string[]
-}
-
-interface Group {
-  ref: ListRef
-  entries: Map<number, Entry>
-}
-
-interface SaveVariables {
-  id: number
-  status?: ListStatus
-  hidden?: boolean
-  customLists?: string[]
-}
-
-interface PlannedUpdate {
-  title: string
-  variables: SaveVariables
-}
-
-/* -------------------------------------------------------------------------- */
-/*                                 Constants                                  */
-/* -------------------------------------------------------------------------- */
+import {
+  listCollectionQuery,
+  saveEntryMutation,
+  viewerListOptionsQuery,
+} from './queries.js'
+import {
+  CollectionResponse,
+  Entry,
+  Group,
+  ListRef,
+  ListStatus,
+  MediaKind,
+  MoveOptions,
+  PlannedUpdate,
+  RawEntry,
+  SaveResponse,
+  SaveVariables,
+  UserId,
+  ViewerOptionsResponse,
+} from './types.js'
 
 const PER_CHUNK = 500
 const MAX_CHUNKS = 100
@@ -135,38 +57,6 @@ const STATUS_LABELS: Record<MediaKind, Record<ListStatus, string>> = {
     REPEATING: 'Rereading',
   },
 }
-
-const listCollectionQuery = `query ($userId: Int, $type: MediaType, $chunk: Int, $perChunk: Int) {
-  MediaListCollection(userId: $userId, type: $type, chunk: $chunk, perChunk: $perChunk, forceSingleCompletedList: true) {
-    hasNextChunk
-    lists {
-      name
-      isCustomList
-      status
-      entries {
-        id
-        status
-        hiddenFromStatusLists
-        customLists(asArray: true)
-        media { id title { userPreferred english romaji } }
-      }
-    }
-  }
-}`
-
-const viewerListOptionsQuery = `{
-  Viewer { mediaListOptions { animeList { customLists } mangaList { customLists } } }
-}`
-
-const saveEntryMutation = `mutation ($id: Int, $status: MediaListStatus, $hidden: Boolean, $customLists: [String]) {
-  SaveMediaListEntry(id: $id, status: $status, hiddenFromStatusLists: $hidden, customLists: $customLists) {
-    id
-  }
-}`
-
-/* -------------------------------------------------------------------------- */
-/*                                  Helpers                                   */
-/* -------------------------------------------------------------------------- */
 
 const sleep = (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms))
@@ -409,10 +299,6 @@ async function applyPlan(updates: PlannedUpdate[]): Promise<{
   return { done, failures, aborted }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                                   Move                                     */
-/* -------------------------------------------------------------------------- */
-
 export class Move {
   public static async Anime(options?: MoveOptions): Promise<void> {
     return Move.run('ANIME', options)
@@ -457,7 +343,7 @@ export class Move {
         return
       }
 
-      // 1. choose the source list
+      // choose the source list
       const { sourceKey } = await inquirer.prompt<{ sourceKey: string }>([
         {
           type: 'list',
@@ -473,7 +359,7 @@ export class Move {
       if (!sourceGroup) return
       const source = sourceGroup.ref
 
-      // 2. choose the destination list
+      // choose the destination list
       const customNames = new Set<string>(await loadCustomListNames(kind))
       for (const g of groups.values()) {
         if (g.ref.kind === 'custom') customNames.add(g.ref.name)
@@ -504,7 +390,7 @@ export class Move {
       const target = targets.find((ref) => refKey(ref) === targetKey)
       if (!target) return
 
-      // 3. plan
+      // plan
       const { updates, unchanged } = buildPlan(
         [...sourceGroup.entries.values()],
         source,
@@ -524,7 +410,7 @@ export class Move {
         return
       }
 
-      // 4. confirm
+      // confirm
       const { action } = await inquirer.prompt<{
         action: 'apply' | 'dry' | 'cancel'
       }>([
@@ -549,7 +435,7 @@ export class Move {
         return
       }
 
-      // 5. do it
+      // do it
       console.log()
       const { done, failures, aborted } = await applyPlan(updates)
 
