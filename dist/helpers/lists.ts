@@ -42,7 +42,7 @@ import {
   MediaListEntry,
   MediaTitle,
   MediaWithProgress,
-  saveAnimeWithProgressResponse,
+  SaveAnimeWithProgressResponse,
   SaveMediaListEntryResponse,
   UserActivitiesResponse,
   UserFollower,
@@ -733,7 +733,7 @@ class MyAnimeList {
 
           if (anilistId) {
             // Save entry with progress
-            const saveResponse: saveAnimeWithProgressResponse = await fetcher(
+            const saveResponse: SaveAnimeWithProgressResponse = await fetcher(
               options.saveMutation,
               {
                 mediaId: anilistId,

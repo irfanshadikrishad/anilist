@@ -199,6 +199,33 @@ const mangaDetailsQuery = `query ($id: Int) {
   }
 }
 `
+export const listCollectionQuery = `query ($userId: Int, $type: MediaType, $chunk: Int, $perChunk: Int) {
+  MediaListCollection(userId: $userId, type: $type, chunk: $chunk, perChunk: $perChunk, forceSingleCompletedList: true) {
+    hasNextChunk
+    lists {
+      name
+      isCustomList
+      status
+      entries {
+        id
+        status
+        hiddenFromStatusLists
+        customLists(asArray: true)
+        media { id title { userPreferred english romaji } }
+      }
+    }
+  }
+}`
+
+export const viewerListOptionsQuery = `{
+  Viewer { mediaListOptions { animeList { customLists } mangaList { customLists } } }
+}`
+
+export const saveEntryMutation = `mutation ($id: Int, $status: MediaListStatus, $hidden: Boolean, $customLists: [String]) {
+  SaveMediaListEntry(id: $id, status: $status, hiddenFromStatusLists: $hidden, customLists: $customLists) {
+    id
+  }
+}`
 
 export {
   activityAllQuery,

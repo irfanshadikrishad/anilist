@@ -1,3 +1,5 @@
+import { Auth } from './auth.js'
+
 type Error = {
   message: string
 }[]
@@ -56,7 +58,7 @@ interface MalIdToAnilistIdResponse {
   errors?: Error
 }
 
-interface saveAnimeWithProgressResponse {
+interface SaveAnimeWithProgressResponse {
   data?: {
     SaveMediaListEntry: {
       id: number
@@ -430,6 +432,97 @@ export type AniDBAnimeEntry = {
   englishName?: string
 }
 
+export type MediaKind = 'ANIME' | 'MANGA'
+export type ListStatus =
+  'CURRENT' | 'PLANNING' | 'COMPLETED' | 'DROPPED' | 'PAUSED' | 'REPEATING'
+export type UserId = NonNullable<Awaited<ReturnType<typeof Auth.MyUserId>>>
+
+export interface MoveOptions {
+  dryRun?: boolean
+}
+
+export interface GqlError {
+  message: string
+}
+
+export interface RawEntry {
+  id?: number
+  status?: ListStatus | null
+  hiddenFromStatusLists?: boolean | null
+  customLists?: unknown
+  media?: {
+    id?: number
+    title?: {
+      userPreferred?: string | null
+      english?: string | null
+      romaji?: string | null
+    } | null
+  } | null
+}
+
+export interface RawGroup {
+  name: string
+  isCustomList?: boolean | null
+  status?: ListStatus | null
+  entries?: (RawEntry | null)[] | null
+}
+
+export interface CollectionResponse {
+  data?: {
+    MediaListCollection?: {
+      hasNextChunk?: boolean | null
+      lists?: (RawGroup | null)[] | null
+    } | null
+  }
+  errors?: GqlError[]
+}
+
+export interface ViewerOptionsResponse {
+  data?: {
+    Viewer?: {
+      mediaListOptions?: {
+        animeList?: { customLists?: (string | null)[] | null } | null
+        mangaList?: { customLists?: (string | null)[] | null } | null
+      } | null
+    } | null
+  }
+  errors?: GqlError[]
+}
+
+export interface SaveResponse {
+  data?: { SaveMediaListEntry?: { id?: number } | null }
+  errors?: GqlError[]
+}
+
+export type ListRef =
+  | { kind: 'status'; status: ListStatus; label: string }
+  | { kind: 'custom'; name: string; label: string }
+
+export interface Entry {
+  id: number
+  title: string
+  status: ListStatus | undefined
+  hidden: boolean
+  customLists: string[]
+}
+
+export interface Group {
+  ref: ListRef
+  entries: Map<number, Entry>
+}
+
+export interface SaveVariables {
+  id: number
+  status?: ListStatus
+  hidden?: boolean
+  customLists?: string[]
+}
+
+export interface PlannedUpdate {
+  title: string
+  variables: SaveVariables
+}
+
 export {
   Activity,
   AniListMediaStatus,
@@ -443,8 +536,8 @@ export {
   List,
   MALAnimeStatus,
   MALAnimeXML,
-  MALMangaStatus,
   MalIdToAnilistIdResponse,
+  MALMangaStatus,
   MangaDetails,
   MediaEntry,
   MediaList,
@@ -453,6 +546,7 @@ export {
   MediaTitle,
   MediaWithProgress,
   Myself,
+  SaveAnimeWithProgressResponse,
   SaveMediaListEntryResponse,
   SaveTextActivityResponse,
   SpecificUserActivitiesResponse,
@@ -463,5 +557,4 @@ export {
   UserFollower,
   UserFollowing,
   UserResponse,
-  saveAnimeWithProgressResponse,
 }
