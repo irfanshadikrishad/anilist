@@ -13,7 +13,7 @@ test('[API] User', async () => {
     },
     body: JSON.stringify({
       query: userQuery,
-      variables: { username: 'cobolobosos' },
+      variables: { username: 'matchai' },
     }),
   })
   expect(request.status).toBe(200)
@@ -27,7 +27,7 @@ test('[API] Followers', async () => {
     },
     body: JSON.stringify({
       query: userFollowersQuery,
-      variables: { userId: 5465210 },
+      variables: { userId: 2 },
     }),
   })
   expect(request.status).toBe(200)
@@ -41,7 +41,7 @@ test('[API] Following', async () => {
     },
     body: JSON.stringify({
       query: userFollowingQuery,
-      variables: { userId: 5465210 },
+      variables: { userId: 2 },
     }),
   })
   expect(request.status).toBe(200)
