@@ -18,6 +18,7 @@
     "lint:fix": "eslint ./dist --fix",
     "prepare": "husky",
     "publish:forbidden": "npm publish --tag forbidden",
+    "pretest": "npm run build",
     "test": "jest ./tests",
     "test:coverage": "jest ./tests/ ---coverage"
   },

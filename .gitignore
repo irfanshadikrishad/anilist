@@ -1,4 +1,4 @@
 /node_modules
 /bin
 *.tgz
-./coverage
+/coverage
