@@ -185,17 +185,17 @@ cli
       { requireLogin: true }
     )
   )
-  // cli
-  //   .command('autolike')
-  //   .alias('al')
-  //   .description('Autolike following or global activities.')
-  //   .option('-o, --option <number>', 'Option number in asc order', '0')
-  //   .option('-c, --count <number>', 'How many likes to give', '0')
-  //   .action(async () => {
-  //     console.log('deprecated')
-  //     await Auth.AutoLike(Number(option), Number(count))
-  //   })
-  // cli
+// cli
+//   .command('autolike')
+//   .alias('al')
+//   .description('Autolike following or global activities.')
+//   .option('-o, --option <number>', 'Option number in asc order', '0')
+//   .option('-c, --count <number>', 'How many likes to give', '0')
+//   .action(async () => {
+//     console.log('deprecated')
+//     await Auth.AutoLike(Number(option), Number(count))
+//   })
+cli
   .command('social')
   .alias('sol')
   .description('Automate your process')
