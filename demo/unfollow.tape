@@ -8,6 +8,7 @@ Set Width 1200
 Set Height 600
 Set TypingSpeed 60ms
 Set BorderRadius 10
+Set Theme "GitHub Dark"
 
 Type "anilist social --unfollow"
 Sleep 2s
