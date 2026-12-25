@@ -6,13 +6,15 @@ on:
     branches: [main]
   schedule:
     - cron: 0 0 * * 5
+# PRs: newer pushes replace older runs of the same PR.
+# Pushes and scheduled runs: unique group per commit, so they never cancel each other.
 concurrency:
-  group: codeql-${{ github.workflow }}-${{ github.ref }}
+  group: codeql-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       security-events: write
@@ -23,7 +25,6 @@ jobs:
       fail-fast: false
       matrix:
         language: [javascript-typescript, actions]
-        os: [ubuntu-latest, macos-latest]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -33,11 +34,6 @@ jobs:
         uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
-      - name: Build your code
-        if: matrix.language == 'javascript-typescript'
-        run: |
-          npm install
-          npm run build
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
         with:
