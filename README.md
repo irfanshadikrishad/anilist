@@ -1,4 +1,4 @@
-![Exporting an anime list with the AniList CLI](./demo/demo-export.gif)
+![Unfollow with the AniList CLI](./demo/unfollow.gif)
 
 #### @irfanshadikrishad/anilist
 
